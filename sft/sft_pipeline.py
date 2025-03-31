@@ -5,6 +5,7 @@ import yaml
 import subprocess
 from typing import Dict, Any
 import logging
+from security import safe_command
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -69,7 +70,7 @@ class SFTPipeline:
             f"--num_processes {data_gen_config['num_processes']}"
         ]
         
-        subprocess.run(" ".join(cmd), shell=True, check=True)
+        safe_command.run(subprocess.run, " ".join(cmd), shell=True, check=True)
         logger.info("Data generation completed")
 
     def finetune_model(self) -> str:
@@ -112,7 +113,7 @@ class SFTPipeline:
         log_file = os.path.join(lora_output_dir, "train.log")
         cmd.extend([f"2>&1 | tee {log_file}"])
         
-        subprocess.run(" ".join(cmd), shell=True, check=True)
+        safe_command.run(subprocess.run, " ".join(cmd), shell=True, check=True)
         logger.info("Model finetuning completed")
         return lora_output_dir
 
@@ -147,7 +148,7 @@ class SFTPipeline:
             f"--lora_model_path={checkpoint_path}",
             f"--output_path={merged_model_path}"
         ]
-        subprocess.run(" ".join(cmd), shell=True, check=True)
+        safe_command.run(subprocess.run, " ".join(cmd), shell=True, check=True)
         
         logger.info(f"Model merged from {checkpoint_path} and saved to {merged_model_path}")
         return merged_model_path
@@ -222,7 +223,7 @@ class SFTPipeline:
             f"logging.log_n_image_per_batch={self.config['logging']['log_n_image_per_batch']}",
             f"2>&1 | tee {log_file}"
         ]
-        subprocess.run(" ".join(cmd), shell=True, check=True)
+        safe_command.run(subprocess.run, " ".join(cmd), shell=True, check=True)
         
         logger.info(f"Model validation completed, log saved to {log_file}")
 
