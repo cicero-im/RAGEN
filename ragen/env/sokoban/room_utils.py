@@ -1,4 +1,3 @@
-import random
 import numpy as np
 import marshal
 import copy
@@ -6,6 +5,7 @@ from collections import deque
 
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
+import secrets
 
 def get_shortest_action_path(room_fixed, room_state, MAX_DEPTH=100):
         """
@@ -170,7 +170,7 @@ def add_random_player_movement(room_state, room_structure, move_probability=0.5,
         np.ndarray: Updated room state with randomly moved player
     """
     # Check if we should move the player at all
-    if random.random() > move_probability:
+    if secrets.SystemRandom().random() > move_probability:
         return room_state
     
     # Find player position
@@ -199,7 +199,7 @@ def add_random_player_movement(room_state, room_structure, move_probability=0.5,
             break
         
         # Choose a random valid move
-        chosen_action, next_pos = random.choice(valid_moves)
+        chosen_action, next_pos = secrets.choice(valid_moves)
         # print(f"player_pos: {player_pos}, next_pos: {next_pos}")
         
         # Move player
@@ -213,7 +213,7 @@ def add_random_player_movement(room_state, room_structure, move_probability=0.5,
         steps_taken += 1
         
         # Decide whether to continue moving
-        if steps_taken >= max_steps or random.random() > continue_probability:
+        if steps_taken >= max_steps or secrets.SystemRandom().random() > continue_probability:
             break
     
     return room_state
@@ -328,12 +328,12 @@ def room_topology_generation(dim=(10, 10), p_change_directions=0.35, num_steps=1
 
     # Possible directions during the walk
     directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-    direction = random.sample(directions, 1)[0]
+    direction = secrets.SystemRandom().sample(directions, 1)[0]
 
     # Starting position of random walk
     position = np.array([
-        random.randint(1, dim_x - 1),
-        random.randint(1, dim_y - 1)]
+        secrets.SystemRandom().randint(1, dim_x - 1),
+        secrets.SystemRandom().randint(1, dim_y - 1)]
     )
 
     level = np.zeros(dim, dtype=int)
@@ -341,8 +341,8 @@ def room_topology_generation(dim=(10, 10), p_change_directions=0.35, num_steps=1
     for s in range(num_steps):
 
         # Change direction randomly
-        if random.random() < p_change_directions:
-            direction = random.sample(directions, 1)[0]
+        if secrets.SystemRandom().random() < p_change_directions:
+            direction = secrets.SystemRandom().sample(directions, 1)[0]
 
         # Update position
         position = position + direction
@@ -350,7 +350,7 @@ def room_topology_generation(dim=(10, 10), p_change_directions=0.35, num_steps=1
         position[1] = max(min(position[1], dim_y - 2), 1)
 
         # Apply mask
-        mask = random.sample(masks, 1)[0]
+        mask = secrets.SystemRandom().sample(masks, 1)[0]
         mask_start = position - 1
         level[mask_start[0]:mask_start[0] + 3, mask_start[1]:mask_start[1] + 3] += mask
 

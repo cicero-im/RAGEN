@@ -1,6 +1,6 @@
 from .base import BasePolicy
-import random
+import secrets
 
 class FixedPolicy(BasePolicy):
     def select_action(self, observation, env=None):
-        return random.choice(env.get_all_actions())
+        return secrets.choice(env.get_all_actions())

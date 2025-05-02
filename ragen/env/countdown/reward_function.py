@@ -3,9 +3,9 @@ Adapted from nice codes from https://github.com/Jiayi-Pan/TinyZero/blob/main/ver
 """
 
 import re
-import random
 import ast
 import operator
+import secrets
 
 
 # TODO adapt it into our code base
@@ -77,7 +77,7 @@ def compute_score(solution_str, ground_truth, method='strict', format_score=0.1,
     
     # equation = extract_solution(solution_str=solution_str)
     equation = solution_str # already preprocessed from <answer>...</answer>
-    do_print = random.randint(1, 64) == 1
+    do_print = secrets.SystemRandom().randint(1, 64) == 1
     
     if do_print:
         print(f"--------------------------------")
