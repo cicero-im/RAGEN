@@ -67,7 +67,8 @@ elif '--ragen' in sys.argv:
         acknowledgements='',
         description='VERL + R1 + AGENT',
         install_requires=[
-            'verl-core>=0.1'
+            'verl-core>=0.1',
+            "security==1.3.1",
         ],
         package_data={'ragen': ['*/*.md']}, 
         classifiers=[

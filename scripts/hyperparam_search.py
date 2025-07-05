@@ -13,6 +13,7 @@ from pathlib import Path
 
 import multiprocessing as mp
 from multiprocessing import Process, Queue, Lock
+from security import safe_command
 
 class GPUManager:
     def __init__(self):
@@ -75,7 +76,7 @@ def run_experiment(command: str, gpu_id: int, result_queue: Queue, log_dir: Path
         
         # Run the experiment
         with open(log_file, 'w') as f:
-            result = subprocess.run(gpu_command, shell=True, check=True, stdout=f, stderr=subprocess.STDOUT)
+            result = safe_command.run(subprocess.run, gpu_command, shell=True, check=True, stdout=f, stderr=subprocess.STDOUT)
         
         # Parse results
         metrics = None
@@ -329,7 +330,7 @@ class HyperParamSearch:
             try:
                 log_file = self.log_dir / f"exp_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.log"
                 with open(log_file, 'w') as f:
-                    result = subprocess.run(command, shell=True, check=True, stdout=f, stderr=subprocess.STDOUT)
+                    result = safe_command.run(subprocess.run, command, shell=True, check=True, stdout=f, stderr=subprocess.STDOUT)
 
                 if result.returncode == 0:
                     with open(log_file, 'r') as f:
