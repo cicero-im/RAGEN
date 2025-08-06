@@ -7,7 +7,7 @@ import json
 from datasets import Dataset
 import argparse
 from ragen.env import TwoArmedBanditEnv
-import random
+import secrets
 
 templates = {
     'qwen-instruct': '<|im_start|>user\n{prompt}\nAlways output: <think> [Your thoughts] </think> <answer> [your answer] </answer> with no extra text. Strictly follow this format. <|im_end|>\n<|im_start|>assistant\n<think>',
@@ -64,7 +64,7 @@ def main():
         observation = env.reset(seed=seed)
         # shuffle to make prompt more robust
         names = [low_risk_name, high_risk_name]
-        rng = random.Random(seed)
+        rng = secrets.SystemRandom().Random(seed)
         rng.shuffle(names)  # shuffle in place using seeded random number generator
         instruction = intro.format(observation=observation, name_a=names[0], name_b=names[1])
         instructions.append(instruction)
@@ -75,7 +75,7 @@ def main():
         observation = env.reset(seed=seed)
         # shuffle to make prompt more robust
         names = [low_risk_val_name, high_risk_val_name]
-        rng = random.Random(seed)
+        rng = secrets.SystemRandom().Random(seed)
         rng.shuffle(names)  # shuffle in place using seeded random number generator
         instruction = intro.format(observation=observation, name_a=names[0], name_b=names[1])
         instructions.append(instruction)

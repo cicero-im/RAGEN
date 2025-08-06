@@ -3,8 +3,8 @@ from collections.abc import MutableSequence
 from .trajectory_transformations import TRANSFORMATION_REGISTRY
 from .helpers import set_seed
 from tqdm import tqdm
-from random import sample
 import os
+import secrets
 
 class Dataset(MutableSequence):
     def __init__(
@@ -31,7 +31,7 @@ class Dataset(MutableSequence):
                     ]
                 }
                 for game in self.original_data
-                for i, instance in sample(list(enumerate(game)), min(len(game), max_examples_per_traj))
+                for i, instance in secrets.SystemRandom().sample(list(enumerate(game)), min(len(game), max_examples_per_traj))
             ]
         return transformed
     

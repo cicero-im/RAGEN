@@ -5,11 +5,12 @@ Adapted from nice codes from https://github.com/Jiayi-Pan/TinyZero/blob/main/exa
 import re
 import os
 from datasets import Dataset, load_dataset
-from random import randint, seed, choice
+from random import choice
 from typing import List, Tuple
 from tqdm import tqdm
 from verl.utils.hdfs_io import copy, makedirs
 import argparse
+import secrets
 
 
 def gen_dataset(
@@ -35,15 +36,15 @@ def gen_dataset(
     Returns:
         List of tuples containing (target, numbers, solution)
     """
-    seed(seed_value)
+    secrets.SystemRandom().seed(seed_value)
     samples = []
     
     for _ in tqdm(range(num_samples)):
         # Generate random target
-        target = randint(1, max_target)
+        target = secrets.SystemRandom().randint(1, max_target)
         
         # Generate random numbers
-        numbers = [randint(min_number, max_number) for _ in range(num_operands)]
+        numbers = [secrets.SystemRandom().randint(min_number, max_number) for _ in range(num_operands)]
         
         
         samples.append((target, numbers))
