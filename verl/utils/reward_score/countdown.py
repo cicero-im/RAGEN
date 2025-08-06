@@ -1,7 +1,7 @@
 import re
-import random
 import ast
 import operator
+import secrets
 
 
 def extract_solution(solution_str):
@@ -70,7 +70,7 @@ def compute_score(solution_str, ground_truth, method='strict', format_score=0.1,
     numbers = ground_truth['numbers']
     
     equation = extract_solution(solution_str=solution_str)
-    do_print = random.randint(1, 64) == 1
+    do_print = secrets.SystemRandom().randint(1, 64) == 1
     
     if do_print:
         print(f"--------------------------------")

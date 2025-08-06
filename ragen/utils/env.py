@@ -1,5 +1,4 @@
 # env_utils.py
-import random
 import logging
 import numpy as np
 import torch
@@ -7,9 +6,10 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from contextlib import contextmanager
 import os
+import secrets
 
 def permanent_seed(seed: int) -> None:
-    random.seed(seed)
+    secrets.SystemRandom().seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     if torch.cuda.is_available():
@@ -18,15 +18,15 @@ def permanent_seed(seed: int) -> None:
 
 @contextmanager
 def set_seed(seed):
-    random_state = random.getstate()
+    random_state = secrets.SystemRandom().getstate()
     np_random_state = np.random.get_state()
 
     try:
-        random.seed(seed)
+        secrets.SystemRandom().seed(seed)
         np.random.seed(seed)
         yield
     finally:
-        random.setstate(random_state)
+        secrets.SystemRandom().setstate(random_state)
         np.random.set_state(np_random_state)
 
 
